@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Importar fuentes de Google Fonts ───────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ─── Variables CSS globales ─────────────────────────────────────────────── */
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  
+  /* Colores principales */
+  --orange: #E8571A;
+  --orange-light: #F4844A;
+  --red: #C0392B;
+  --green: #4A7C59;
+  --cream: #FBF5E6;
+  --cream-dark: #F0E6CC;
+  --brown: #5C3317;
+  --brown-light: #8B5E3C;
+  --gold: #D4A017;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--brown);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Tipografía ─────────────────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ─── Scrollbar personalizada ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brown-light);
+  border-radius: 3px;
+}
+
+/* ─── Overlay del carrito ────────────────────────────────────────────────── */
+.cart-overlay {
+  backdrop-filter: blur(4px);
+  background: rgba(92, 51, 23, 0.4);
+}
+
+/* ─── Animaciones personalizadas ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0e6cc 25%, #fbf5e6 50%, #f0e6cc 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Clases de utilidad custom ──────────────────────────────────────────── */
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  
+  .text-shadow {
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ─── Patrones decorativos ───────────────────────────────────────────────── */
+.aztec-pattern {
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(212, 160, 23, 0.05) 10px,
+      rgba(212, 160, 23, 0.05) 20px
+    );
+}
